@@ -8,7 +8,7 @@
   <link rel="apple-touch-icon" href="./resources/apple-touch-icon.png" />
 
   <title>Aditya More — QA Automation Engineer &amp; SDET</title>
-  <meta name="description" content="Aditya More, QA automation engineer and SDET. Playwright and TypeScript suites, JMeter load tests, and a 0.01% defect leakage rate across five production apps." />
+  <meta name="description" content="Aditya More, Software Quality Engineer & SDET. Playwright, Appium 4, JMeter, and an autonomous MCP-powered GenAI QA Agent across Web, Mobile, API, and DB systems." />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -250,13 +250,14 @@
       <section class="hero" aria-labelledby="headline">
         <h1 id="headline">I test what the happy path skips.</h1>
         <p class="hero-intro">
-          I'm a QA automation engineer and SDET at Nimap Infotech. I build Playwright and TypeScript suites,
-          load-test with JMeter, and have held a 0.01% defect leakage rate across five production apps.
+          I'm a Software Quality Engineer &amp; SDET at Nimap Infotech (client-side at Arihant Capital). I build
+          Playwright, Appium 4, and TypeScript suites, load-test APIs with JMeter, and engineered an autonomous
+          MCP-powered GenAI QA Agent from app exploration to CI/CD.
         </p>
-        <p class="hero-meta">Open to QA automation and SDET roles in Mumbai or remote.</p>
+        <p class="hero-meta">Employee of the Month (Aug 2026) &middot; Playwright Speaker &middot; Open to QA Automation &amp; SDET roles.</p>
         <div class="hero-actions">
           <a class="btn btn-solid" href="#work">See the projects</a>
-          <a class="btn btn-line" href="./resources/Aditya_More_QA.pdf" download>Download CV</a>
+          <a class="btn btn-line" href="./resources/Aditya_More_QA_Automation_Engineer_CV.pdf" download>Download CV</a>
         </div>
       </section>
 
@@ -264,7 +265,8 @@
       <section class="report" aria-label="Simulated test run">
         <div class="report-bar">
           <div class="tabs" id="tabs" role="group" aria-label="Choose a test run">
-            <button class="tab" type="button" data-sim="shipment" aria-pressed="true">Shipment app</button>
+            <button class="tab" type="button" data-sim="agent" aria-pressed="true">AI QA Agent (MCP)</button>
+            <button class="tab" type="button" data-sim="shipment" aria-pressed="false">Shipment app</button>
             <button class="tab" type="button" data-sim="load" aria-pressed="false">POS load test</button>
             <button class="tab" type="button" data-sim="bot" aria-pressed="false">WhatsApp bot</button>
           </div>
@@ -295,7 +297,7 @@
       <section class="sec" id="work" aria-labelledby="work-h">
         <div class="sec-head">
           <h2 id="work-h">Projects</h2>
-          <p>Five production systems tested at Nimap Infotech. Open a row for the risk, the build and a test excerpt.</p>
+          <p>Six production &amp; AI-QE systems engineered across Nimap Infotech and Arihant Capital. Open a row for the risk, the build and a test excerpt.</p>
         </div>
         <div id="projects">
           <p class="note">Loading projects…</p>
@@ -374,6 +376,17 @@
 
     /* ---------- Simulated runs ---------- */
     const runs = {
+      agent: [
+        ['cmd', 'npx mcp-qa-agent run --target https://app.internal --jira'],
+        ['pass', '✓ explore › mapped 14 routes & 38 controls via Playwright + Appium MCP'],
+        ['pass', '✓ cases › generated 24 boundary & edge-case scenarios for QA review'],
+        ['fail', '✗ bug › [JIRA-412] checkout created duplicate order on rapid double-tap'],
+        ['exp', 'Expected: 1 order created'],
+        ['rec', 'Received: 2 orders (logged to Jira via connector with trace + DOM)'],
+        ['info', 'Human QA reviewed & approved 24 test cases → auto-generated TypeScript specs.'],
+        ['pass', '✓ heal › self-healed 2 changed selectors from live XML/DOM & pushed to CI/CD'],
+        ['sum', '24 automated, 1 Jira bug filed, self-healed & pushed to CI/CD']
+      ],
       shipment: [
         ['cmd', 'npx playwright test shipments.spec.ts'],
         ['pass', '✓ auth › POST /api/v1/auth returns 200 (24ms)'],
@@ -410,7 +423,7 @@
 
     const log = $('#log');
     const replay = $('#replay');
-    let active = 'shipment';
+    let active = 'agent';
     let token = 0;
 
     const wait = (ms) => new Promise(r => setTimeout(r, ms));
@@ -478,13 +491,30 @@
       }
     }
 
-    /* ---------- Skills ---------- */
+    /* ---------- Skills & Certifications ---------- */
     async function initSkills() {
       const host = $('#skills-list');
       try {
-        const res = await fetch('./resources/skills.json');
-        if (!res.ok) throw new Error(res.status);
-        const data = await res.json();
+        const [skillsRes, certsRes] = await Promise.all([
+          fetch('./resources/skills.json'),
+          fetch('./resources/certificates.json')
+        ]);
+        if (!skillsRes.ok) throw new Error(skillsRes.status);
+        const data = await skillsRes.json();
+        let certsHtml = '';
+        if (certsRes.ok) {
+          const certsData = await certsRes.json();
+          if (certsData.certificates && certsData.certificates.length) {
+            certsHtml = `
+              <div class="tools">
+                <h3>Certifications</h3>
+                <ul>${certsData.certificates.map(c => {
+                  const label = `${esc(c.name)} — ${esc(c.institute)} (${esc(c.year)})`;
+                  return `<li>${c.link ? `<a href="${esc(c.link)}" target="_blank" rel="noreferrer">${label}</a>` : label}</li>`;
+                }).join('')}</ul>
+              </div>`;
+          }
+        }
         host.innerHTML = data.coreCompetencies.map(g => `
           <div>
             <h3>${esc(g.category)}</h3>
@@ -494,7 +524,7 @@
           <div class="tools">
             <h3>Tools I ship with</h3>
             <p>${data.techStack.map(t => esc(t.tech)).join(', ')}.</p>
-          </div>`;
+          </div>` + certsHtml;
       } catch (err) {
         host.innerHTML = '<p>Skills could not load. Refresh the page, or open the CV for the full list.</p>';
       }

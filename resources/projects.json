@@ -1,5 +1,67 @@
 [
   {
+    "id": "ai-qa-agent",
+    "title": "Autonomous MCP / GenAI QA Agent",
+    "role": "Creator & SDET",
+    "badge": "Playwright MCP, Appium MCP & Jira Connector",
+    "period": "Nimap Infotech",
+    "status": "Active Architecture",
+    "statusColor": "cyan",
+    "tagline": "Human-in-the-loop AI QA workflow using Playwright MCP, Appium MCP, and Jira to explore apps, author test cases, log bugs, generate approved scripts, self-heal locators, and push to CI/CD.",
+    "metrics": {
+      "execution": "End-to-End Pipeline",
+      "coverage": "Web + Mobile (MCP)",
+      "leakage": "Human-Reviewed CI/CD"
+    },
+    "theChallenge": "Repetitive manual test authoring, brittle CSS/XPath selectors breaking on UI updates, and slow bug-triage handoffs between exploratory testing, Jira ticket logging, and automated regression scripts.",
+    "theSolution": "Built an end-to-end MCP-driven GenAI QA agent connecting Playwright MCP (web), Appium MCP (mobile XML), and a Jira connector. The agent autonomously explores live applications, executes exploratory checks, drafts structured test cases, files reproducible Jira defects, generates Playwright/Appium TypeScript scripts once a QA engineer approves the plan, self-heals broken locators from live DOM/XML, and pushes verified specs to CI/CD.",
+    "tools": [
+      { "name": "Playwright MCP", "badgeUrl": "https://playwright.dev/img/playwright-logo.svg" },
+      { "name": "Appium MCP", "badgeUrl": "https://appium.io/docs/en/latest/assets/images/appium-logo-horiz.png" },
+      { "name": "TypeScript", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
+      { "name": "Jira", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" },
+      { "name": "GitHub Actions", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" }
+    ],
+    "highlights": [
+      "Automates exploratory discovery across live web routes and Flutter/Android mobile XML trees via Playwright MCP and Appium MCP.",
+      "Generates reviewable test plans and cases from BRDs/epics; enforces human QA approval before writing executable TypeScript specs.",
+      "Logs reproducible defects directly through a Jira connector with step logs, screenshots, and DOM/XML context.",
+      "Self-heals changed selectors at runtime by inspecting live DOM/XML snapshots and pushes validated updates to CI/CD."
+    ],
+    "testSnippet": "// Human-in-the-loop MCP QA Agent pipeline\nconst plan = await agent.exploreAndDraftCases({ target: 'https://app.internal', mcp: 'playwright' });\nif (plan.defects.length) await jiraConnector.fileDefects(plan.defects);\nawait qaReviewer.approve(plan.cases);\nawait agent.generateScriptsAndPushCI({ targetRepo: 'e2e-suite', selfHeal: true });"
+  },
+  {
+    "id": "fintech-broking-monorepo",
+    "title": "FinTech Stock-Broking Web & Flutter Mobile Suite",
+    "role": "QA Automation Engineer (Client-Side)",
+    "badge": "Appium 4 + Playwright Monorepo",
+    "period": "Arihant Capital via Nimap Infotech",
+    "status": "Production Live",
+    "statusColor": "emerald",
+    "tagline": "Unified Appium 4 + Playwright (TypeScript) monorepo automating Beginning-of-Day (BOD) market-readiness checks, Bhavcopy LTP verification, and Allure reporting across UAT and Live.",
+    "metrics": {
+      "execution": "15s → 250ms XML Read",
+      "coverage": "Web + Flutter Mobile",
+      "leakage": "Pre-Market Certified"
+    },
+    "theChallenge": "Live streaming stock tickers kept Flutter/Android UI threads busy causing UiAutomator2 hangs, while 20+ sequential element checks took ~15 seconds per screen and deep-screen failures cascaded into subsequent tests.",
+    "theSolution": "Architected a unified Appium 4 + Playwright TypeScript monorepo with single-flag environment switching (--env=uat/live). Eliminated UiAutomator2 hangs via waitForIdleTimeout: 0, replaced sequential element checks with single-call getPageSource() XML parsing (cutting check latency from 15s to ~250ms), added bidirectional scrollToElement and auto-recovery helpers, and wired daily exchange Bhavcopy verification with element-highlighted Allure screenshots.",
+    "tools": [
+      { "name": "Appium 4", "badgeUrl": "https://appium.io/docs/en/latest/assets/images/appium-logo-horiz.png" },
+      { "name": "Playwright", "badgeUrl": "https://playwright.dev/img/playwright-logo.svg" },
+      { "name": "TypeScript", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
+      { "name": "Allure", "badgeUrl": "https://allurereport.org/public/img/allure-report.svg" },
+      { "name": "Appium MCP", "badgeUrl": "https://appium.io/docs/en/latest/assets/images/appium-logo-horiz.png" }
+    ],
+    "highlights": [
+      "Automated daily pre-market Beginning-of-Day (BOD) health suites and scheduled smoke/regression runs across UAT and Live.",
+      "Reduced multi-label verification latency by 60x (15s to ~250ms) using single-call getPageSource() XML parsing.",
+      "Verified live Last Traded Prices (LTP) dynamically against daily exchange Bhavcopy files instead of hardcoded fixtures.",
+      "Delivered consolidated single-view Allure reports with red/green element bounding-box screenshots and Appium MCP locator healing."
+    ],
+    "testSnippet": "// Fast single-call XML verification + UAT/Live env switch (--env=uat|live)\nconst xml = await driver.getPageSource();\nconst ltp = parseTickerFromXml(xml, 'RELIANCE');\nexpect(ltp).toBeCloseTo(await bhavcopy.getClosePrice('RELIANCE'), 2);"
+  },
+  {
     "id": "shipment-app",
     "title": "Shipment Management Web Application",
     "role": "Lead Automation Engineer",
@@ -11,10 +73,10 @@
     "metrics": {
       "execution": "14 mins (down from 4h)",
       "coverage": "80+ Critical E2E Scenarios",
-      "leakage": "0% Escape Rate"
+      "leakage": "60% Regression Cut"
     },
     "theChallenge": "Complex multi-step shipping workflows involving dynamic international address validation APIs, state-dependent customs declarations, and asynchronous carrier status updates causing orphaned orders in the warehouse database.",
-    "theSolution": "Architected a modular Page Object Model (POM) framework in Playwright with TypeScript. Implemented data-driven boundary matrices for postal codes and parcel weights, and built custom fixtures executing direct SQL queries against PostgreSQL to verify backend state changes independently of UI rendering.",
+    "theSolution": "Architected a modular Page Object Model (POM) framework in Playwright with TypeScript wired into post-deployment CI/CD pipelines. Implemented data-driven boundary matrices for postal codes and parcel weights, and built custom fixtures executing direct SQL queries against PostgreSQL to verify backend state changes independently of UI rendering.",
     "tools": [
       { "name": "Playwright", "badgeUrl": "https://playwright.dev/img/playwright-logo.svg" },
       { "name": "TypeScript", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
@@ -24,61 +86,61 @@
       { "name": "Jira", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" }
     ],
     "highlights": [
-      "Built resilient POM automation structure for shipment creation, real-time tracking, and multi-carrier status updates.",
+      "Built resilient POM automation structure for shipment creation, CRUD validations, real-time tracking, and multi-carrier updates.",
       "Automated positive, negative, and boundary test sets across multi-field international shipment forms.",
       "Engineered automated SQL assertions validating shipment records directly in the DB to bypass stale frontend caches.",
-      "Integrated trace-based debugging with Playwright Trace Viewer for instantaneous failure diagnosis in CI."
+      "Integrated post-deployment CI/CD checks with Playwright Trace Viewer for instant root-cause diagnosis."
     ],
     "testSnippet": "await smartLocator.locate({ label: 'Create Shipment', primarySelector: '#btn-submit-shipment' });\nconst dbRecord = await pgClient.query('SELECT status FROM shipments WHERE tracking_id=$1', [trackingId]);\nexpect(dbRecord.rows[0].status).toBe('CONFIRMED');"
   },
   {
     "id": "crm-portal",
-    "title": "Distributor & Retailer CRM Portal",
+    "title": "Salesforce-Integrated Enterprise CRM Portal",
     "role": "QA Automation Engineer",
     "badge": "RBAC & Order Lifecycle Security",
     "period": "Nimap Infotech",
     "status": "Production Verified",
     "statusColor": "emerald",
-    "tagline": "Modular Java & Selenium WebDriver framework covering smoke and regression suites across tiered distributor workflows.",
+    "tagline": "Modular Java & Selenium WebDriver framework covering data-driven regression suites and Postman API validation across tiered distributor workflows.",
     "metrics": {
       "execution": "28 mins Automated Run",
       "coverage": "120+ Test Cases",
       "leakage": "0.01% Defect Leakage"
     },
-    "theChallenge": "Multi-tier Role-Based Access Control (RBAC) where distributors, retailers, and super-admins have differing SKU discount rights, credit ceilings, and inventory allocations. High risk of race-conditions during simultaneous order placements.",
-    "theSolution": "Developed a modular UI automation framework using Java, Selenium WebDriver, and TestNG. Created reusable page/action methods with explicit synchronized waits to eliminate flaky tests, and pre-seeded test states using REST API endpoints prior to UI verification.",
+    "theChallenge": "Multi-tier Role-Based Access Control (RBAC) where distributors, retailers, and super-admins have differing SKU discount rights, credit ceilings, and inventory allocations.",
+    "theSolution": "Developed a modular UI automation framework using Java, Selenium WebDriver, TestNG, Test Listeners, Log4j, Extent Reports, and Excel DDT (github.com/aditya-nimap/selenium-framework), alongside Postman REST API validation.",
     "tools": [
       { "name": "Selenium", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/selenium/selenium-original.svg" },
       { "name": "Java", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
       { "name": "TestNG", "badgeUrl": "https://miro.medium.com/v2/resize:fit:1400/1*4BHz11q6OIX4z8FqtZjjSg.png" },
       { "name": "Maven", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg" },
       { "name": "REST APIs", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" },
-      { "name": "Allure", "badgeUrl": "https://allurereport.org/public/img/allure-report.svg" }
+      { "name": "Extent Reports", "badgeUrl": "https://allurereport.org/public/img/allure-report.svg" }
     ],
     "highlights": [
-      "Designed data-driven test suites validating wholesale pricing matrices and tiered distributor credit limits.",
-      "Covered critical smoke and regression scenarios with zero flakiness across dynamic CRM grids.",
+      "Designed Excel data-driven test suites validating wholesale pricing matrices and tiered distributor credit limits.",
+      "Implemented TestNG Listeners and Log4j diagnostics for full failure traceability across dynamic CRM grids.",
       "Conducted exploratory testing uncovering edge-case invoice generation bugs during concurrent order updates.",
-      "Delivered 100x clearer test evidence reports with custom Excel logs and structured Allure test outputs."
+      "Delivered structured Extent and Excel coverage reports alongside Postman REST API verification."
     ],
     "testSnippet": "@Test(dataProvider = \"distributorPricingMatrix\")\npublic void verifyTieredDiscountApplication(String tier, double discountRate) {\n  crmOrdersPage.selectRetailerTier(tier);\n  Assert.assertEquals(crmOrdersPage.getCalculatedTotal(), expectedNetTotal, 0.01);\n}"
   },
   {
     "id": "whatsapp-bot",
-    "title": "WhatsApp-Powered AI Conversational Bot",
+    "title": "WhatsApp-Powered AI Conversational Social Agent",
     "role": "QA Specialist (AI & Webhooks)",
     "badge": "Conversational NLP & Webhooks",
     "period": "Nimap Infotech",
     "status": "Production Live",
     "statusColor": "cyan",
-    "tagline": "Adversarial conversational testing, intent validation, and asynchronous webhook idempotency verification.",
+    "tagline": "End-to-end functional, exploratory, and adversarial testing for an AI WhatsApp agent generating, editing, and publishing multi-platform social content.",
     "metrics": {
       "execution": "150+ Edge Cases",
-      "coverage": "NLP Fallback & Intents",
+      "coverage": "GenAI + Webhook Flows",
       "leakage": "28% Drop-off Reduction"
     },
-    "theChallenge": "Non-deterministic LLM responses, colloquial slang, multi-language prompt injections, and network packet loss triggering repeated webhook retries that could duplicate e-commerce bot orders.",
-    "theSolution": "Designed an adversarial test matrix testing 150+ edge-case inputs (emojis, zero-width spaces, rapid-fire messaging, out-of-sequence replies). Validated webhook idempotency headers to ensure zero duplicate transactions occurred under network retry storms.",
+    "theChallenge": "Non-deterministic LLM responses, prompt-driven image/post editing workflows, colloquial slang, and network packet loss triggering duplicate webhook retries.",
+    "theSolution": "Designed an adversarial test matrix testing 150+ edge-case inputs (emojis, zero-width spaces, rapid-fire messaging, multi-platform publishing). Validated webhook idempotency headers to prevent duplicate transactions under retry storms.",
     "tools": [
       { "name": "REST APIs", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" },
       { "name": "Postman", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" },
@@ -87,72 +149,41 @@
       { "name": "Jira", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" }
     ],
     "highlights": [
-      "Engineered automated checks verifying smooth fallback to human agents when bot confidence fell below 0.70.",
+      "Tested end-to-end prompt-to-image generation, inline editing, and scheduled social media publishing flows.",
       "Simulated packet-loss retries to prove backend idempotency keys stopped duplicate credit deductions.",
       "Tested edge-case voice note transcriptions and multi-language mixed text (Hinglish / regional terms).",
-      "Prevented high-severity bot lockouts during checkout session timeouts."
+      "Prevented high-severity bot lockouts during multi-step user confirmation timeouts."
     ],
     "testSnippet": "// Simulating rapid-fire webhook retry on single order session\nconst res1 = await postWebhook({ event: 'ORDER_INTENT', sessionId: 'WABA-1092', key: 'IDEM-99' });\nconst res2 = await postWebhook({ event: 'ORDER_INTENT', sessionId: 'WABA-1092', key: 'IDEM-99' });\nexpect(res2.status).toBe(200);\nexpect(res2.body.deduplicated).toBe(true);"
   },
   {
-    "id": "stock-dashboard",
-    "title": "Real-Time Stock Market Analysis Dashboard",
-    "role": "Frontend & Performance QA",
-    "badge": "WebSocket & High-Frequency Streaming",
-    "period": "Nimap Infotech",
-    "status": "Production Live",
-    "statusColor": "cyan",
-    "tagline": "High-frequency streaming data validation, memory leak profiling, and financial indicator boundary testing.",
-    "metrics": {
-      "execution": "200ms Ticker Latency",
-      "coverage": "Zero Memory Leaks",
-      "leakage": "0 Critical Math Bugs"
-    },
-    "theChallenge": "WebSocket streaming engines pushing real-time ticker prices every 200ms with interactive candlestick charts. Risk of DOM memory leaks, chart freezing during high market volatility, and floating-point math rounding errors on financial indicators (RSI, MACD).",
-    "theSolution": "Conducted 4-hour continuous soak testing to monitor browser heap allocation and garbage collection. Tested WebSocket connection recovery under network throttling, and automated verification of mathematical indicator formulas against verified market benchmark tables.",
-    "tools": [
-      { "name": "Playwright", "badgeUrl": "https://playwright.dev/img/playwright-logo.svg" },
-      { "name": "TypeScript", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
-      { "name": "WebSockets", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/chrome/chrome-original.svg" },
-      { "name": "Postman", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" }
-    ],
-    "highlights": [
-      "Monitored browser memory profiles over extended market open hours, eliminating 2 critical DOM memory leaks.",
-      "Validated WebSocket reconnection logic and data packet buffering during simulated 3G/packet drop conditions.",
-      "Verified floating-point rounding precision across technical indicators to guarantee zero calculation discrepancies.",
-      "Ensured instant UI responsiveness across 50+ concurrent live-updating watchlists."
-    ],
-    "testSnippet": "const ws = new WebSocketClient('wss://stream.market.internal/feed');\nws.send({ subscribe: 'NIFTY50' });\nws.on('tick', (tick) => {\n  expect(tick.timestamp).toBeGreaterThan(Date.now() - 500);\n  expect(tick.price).toBeCloseTo(benchmarkFeed.getPrice(), 2);\n});"
-  },
-  {
     "id": "pos-performance",
-    "title": "POS System Performance & Mobile App",
-    "role": "Performance & Mobile Automation Engineer",
-    "badge": "Apache JMeter & Appium Mobile",
+    "title": "Retail Platform — Chained API & Performance Testing",
+    "role": "Performance & API QA Engineer",
+    "badge": "Apache JMeter (4,500+ Iterations)",
     "period": "Nimap Infotech",
     "status": "Stress Tested",
     "statusColor": "emerald",
-    "tagline": "High-concurrency stress testing up to 1,000 threads with JMeter and automated Android mobile checkout with Appium.",
+    "tagline": "Data-driven chained API load, stress, spike, and endurance testing in Apache JMeter across 1,000+ test records and 4,500+ iterations.",
     "metrics": {
-      "execution": "1,000 Concurrent Threads",
-      "coverage": "Mobile + API Stress",
+      "execution": "4,500+ Iterations",
+      "coverage": "Chained API + SQL",
       "leakage": "3.2x Throughput Gain"
     },
-    "theChallenge": "Peak shopping hours caused severe checkout latency and 504 Gateway Timeouts across 500+ retail store POS terminal registers, threatening retail store operations during festival sale events.",
-    "theSolution": "Designed and executed comprehensive Apache JMeter test plans utilizing Thread Groups, HTTP Request Samplers, Gaussian Random Timers, and Response Assertions simulating 1,000 concurrent checkout sessions. Automated Android tablet barcode scanning and checkout flows using Appium on emulators.",
+    "theChallenge": "Peak traffic caused severe checkout latency and HTTP 200 responses masking silent business-rule failures across dependent token/ID API chains and 1,000+ test-data records.",
+    "theSolution": "Engineered Apache JMeter test plans with Stepping Thread Groups, Groovy dynamic variable extraction, modulo-based data cycling across 4,500+ iterations, and business-level response assertions alongside SQL backend validation.",
     "tools": [
       { "name": "Apache JMeter", "badgeUrl": "https://jmeter.apache.org/images/logo.svg" },
-      { "name": "Appium", "badgeUrl": "https://appium.io/docs/en/latest/assets/images/appium-logo-horiz.png" },
-      { "name": "Android", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/android/android-original.svg" },
-      { "name": "Java", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
-      { "name": "Postman", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" }
+      { "name": "Groovy", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/groovy/groovy-original.svg" },
+      { "name": "Postman", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" },
+      { "name": "MySQL", "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" }
     ],
     "highlights": [
-      "Engineered JMeter performance test plans simulating 1,000 virtual users across login, cart, and payment APIs.",
-      "Identified and diagnosed a backend database connection pool exhaustion bottleneck, unlocking a 3.2x throughput increase.",
-      "Automated Android tablet POS login and checkout workflows with Appium and verified responsive UI state handling.",
-      "Summarized latency percentiles (p90, p99), error rates (< 0.05%), and throughput graphs for stakeholder sign-off."
+      "Built dynamic API chaining passing auth tokens and extracted record IDs across multi-step retail workflows.",
+      "Implemented modulo data allocation to cycle 1,000 test records cleanly across 4,500+ concurrent iterations.",
+      "Added Groovy business-logic assertions catching silent failures behind HTTP 200 OK payloads.",
+      "Delivered Load vs. Stress vs. Spike vs. Endurance percentile reports (p90, p99) for engineering sign-off."
     ],
-    "testSnippet": "// JMeter Command Line Benchmark Execution\n// jmeter -n -t pos_peak_load_1000_users.jmx -l results.jtl -e -o ./dashboard_report\n// P99 Response Time: 340ms | Error Rate: 0.02% across 1,000 active threads"
+    "testSnippet": "// JMeter Command Line Benchmark Execution\n// jmeter -n -t retail_chained_load_4500_iters.jmx -l results.jtl -e -o ./dashboard_report\n// Dynamic Token + ID Chaining | 1,000 Records Modulo Cycled | P99: 340ms | Error Rate: 0.02%"
   }
 ]

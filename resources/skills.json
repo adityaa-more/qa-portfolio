@@ -1,46 +1,46 @@
 {
   "coreCompetencies": [
     {
-      "category": "Web Automation & SDET",
+      "category": "Web & Mobile Automation",
       "items": [
         "Playwright + TypeScript",
-        "Page Object Model (POM)",
-        "Self-Healing Locators",
+        "Appium 4 (Flutter / Android / iOS)",
         "Selenium WebDriver (Java)",
-        "TestNG & Maven",
-        "Data-Driven Testing (DDT)"
+        "Page Object Model (POM)",
+        "TestNG, Maven & Data-Driven Testing",
+        "Allure & Extent Reporting"
       ]
     },
     {
-      "category": "Performance & Mobile",
+      "category": "GenAI & Agentic QA (MCP)",
       "items": [
-        "Apache JMeter Load Testing",
-        "Thread Groups & HTTP Samplers",
-        "Latency & Error-Rate Analysis",
-        "Appium Mobile Testing",
-        "Android Emulator Validation",
-        "UI State Verification"
+        "Playwright MCP & Appium MCP",
+        "Autonomous App/Web Exploration",
+        "Jira Connector Auto-Bug Filing",
+        "Human-Reviewed Script Generation",
+        "Self-Healing XML/DOM Locators",
+        "GenAI BRD-to-TestCase Automation"
       ]
     },
     {
-      "category": "API, Database & Security",
+      "category": "API, Performance & Database",
       "items": [
-        "Postman & Newman Runner",
-        "REST API Contract Testing",
-        "SQL (PostgreSQL / MySQL)",
-        "Database Invariant Testing",
-        "Webhook & Idempotency Testing",
-        "JWT / OAuth Auth Flows"
+        "Postman & Newman CLI",
+        "REST API Contract & Chaining Tests",
+        "Apache JMeter (Load, Stress, Spike)",
+        "Groovy Correlation & Assertions",
+        "SQL (MySQL / PostgreSQL) Validation",
+        "Webhook & Idempotency Testing"
       ]
     },
     {
-      "category": "Quality Engineering & Chaos",
+      "category": "Quality Engineering & CI/CD",
       "items": [
-        "0.01% Bug Leakage Defect Auditing",
-        "Adversarial Edge-Case Testing",
-        "Custom Visual Excel Reporting",
-        "Boundary Value & Equivalence",
-        "Agile/Scrum & Jira Management",
+        "Test Strategy & Planning (Web/Mobile/API/DB)",
+        "Functional, System, Integration & Exploratory",
+        "Root Cause Analysis (RCA)",
+        "Jenkins & GitHub Actions Pipelines",
+        "Jira, TestRail & Agile Delivery",
         "Playwright Trace & HAR Debugging"
       ]
     }
@@ -51,55 +51,59 @@
       "badgeUrl": "https://playwright.dev/img/playwright-logo.svg"
     },
     {
+      "tech": "Appium 4",
+      "badgeUrl": "https://appium.io/docs/en/latest/assets/images/appium-logo-horiz.png"
+    },
+    {
+      "tech": "Playwright MCP",
+      "badgeUrl": "https://playwright.dev/img/playwright-logo.svg"
+    },
+    {
+      "tech": "Appium MCP",
+      "badgeUrl": "https://appium.io/docs/en/latest/assets/images/appium-logo-horiz.png"
+    },
+    {
       "tech": "TypeScript",
       "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
     },
     {
-      "tech": "Apache JMeter",
-      "badgeUrl": "https://jmeter.apache.org/images/logo.svg"
-    },
-    {
-      "tech": "Appium",
-      "badgeUrl": "https://appium.io/docs/en/latest/assets/images/appium-logo-horiz.png"
+      "tech": "JavaScript",
+      "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
     },
     {
       "tech": "Java",
       "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg"
     },
     {
-      "tech": "Selenium",
+      "tech": "Python",
+      "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+    },
+    {
+      "tech": "Selenium WebDriver",
       "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/selenium/selenium-original.svg"
     },
     {
-      "tech": "Postman",
+      "tech": "Apache JMeter",
+      "badgeUrl": "https://jmeter.apache.org/images/logo.svg"
+    },
+    {
+      "tech": "Postman & Newman",
       "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg"
     },
     {
-      "tech": "PostgreSQL",
-      "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
-    },
-    {
-      "tech": "MySQL",
+      "tech": "SQL (MySQL / PostgreSQL)",
       "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg"
     },
     {
-      "tech": "TestNG",
-      "badgeUrl": "https://miro.medium.com/v2/resize:fit:1400/1*4BHz11q6OIX4z8FqtZjjSg.png"
-    },
-    {
-      "tech": "Maven",
-      "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/maven/maven-original.svg"
-    },
-    {
-      "tech": "Git",
-      "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
+      "tech": "Jenkins",
+      "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jenkins/jenkins-original.svg"
     },
     {
       "tech": "GitHub Actions",
       "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg"
     },
     {
-      "tech": "Jira",
+      "tech": "Jira & TestRail",
       "badgeUrl": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg"
     },
     {

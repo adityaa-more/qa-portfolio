@@ -1,28 +1,46 @@
 {
   "certificates": [
     {
-      "name": "Software Testing (Manual + Automation)",
-      "institute": "Q-Spiders",
-      "year": "2025",
-      "logo": "https://cdn.octopix.in/uploads/company-logo/2021/09/01/qspiders-cgZdv8veEluE4VYLfKEbSb31KuhiSXuQGVAb9XEQ7ToNNJde6NOuQtsw3cJHqAX7rUmqKWIFSsmd4qcf-350x350.jpg",
-      "link": "xxx"
+      "name": "Mobile Automation with Appium in JavaScript/TypeScript",
+      "institute": "TestAutomationU",
+      "year": "2026",
+      "logo": "https://testautomationu.applitools.com/tau-logo.png",
+      "link": "https://testautomationu.applitools.com/certificate/?id=cb85582e"
     },
     {
-      "name": "Postman API Fundamentals Student Expert",
+      "name": "Build Your First End-to-End Test with Playwright",
+      "institute": "Microsoft Learn",
+      "year": "2026",
+      "logo": "https://learn.microsoft.com/favicon.ico",
+      "link": "https://learn.microsoft.com/api/achievements/share/en-us/AdityaMore-9655/82DTAZAW?sharingId=20768F765A556AD2"
+    },
+    {
+      "name": "Appium Basics",
+      "institute": "BrowserStack Test University",
+      "year": "2026",
+      "logo": "https://www.browserstack.com/favicon.ico",
+      "link": "https://test-university.browserstack.com/"
+    },
+    {
+      "name": "API Testing Learning Path & Postman Student Expert",
       "institute": "Postman",
       "year": "2025",
       "logo": "https://w7.pngwing.com/pngs/688/162/png-transparent-postman-logo-landscape-tech-companies.png",
       "link": "./resources/certificates/Postman API Fundamentals Student Expert.pdf"
     },
-     {
+    {
       "name": "Test Automation with Selenium WebDriver for Java",
       "institute": "LinkedIn Learning",
       "year": "2025",
       "logo": "https://sm.pcmag.com/pcmag_me/review/l/linkedin-l/linkedin-learning_rruk.png",
       "link": "./resources/certificates/Test Automation with Selenium WebDriver for Java.pdf"
+    },
+    {
+      "name": "Software Testing (Manual + Automation)",
+      "institute": "QSpiders",
+      "year": "2025",
+      "logo": "https://cdn.octopix.in/uploads/company-logo/2021/09/01/qspiders-cgZdv8veEluE4VYLfKEbSb31KuhiSXuQGVAb9XEQ7ToNNJde6NOuQtsw3cJHqAX7rUmqKWIFSsmd4qcf-350x350.jpg",
+      "link": ""
     }
   ]
 }
-
-
-
