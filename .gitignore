@@ -1,0 +1,14 @@
+# Rough / planning / job-application files (keep local only, do not push to GitHub)
+PORTFOLIO_REVAMP_MASTER_PLAN.md
+Bracket Check Icon Preview.png
+blogs/ai-qa-research-and-frameworks.md
+*.docx
+*handoff*
+*cover_letter*
+scratch/
+drafts/
+notes/
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
