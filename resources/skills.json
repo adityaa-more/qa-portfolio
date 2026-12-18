@@ -5,43 +5,35 @@
       "items": [
         "Playwright + TypeScript",
         "Appium 4 (Flutter / Android / iOS)",
-        "Selenium WebDriver (Java)",
-        "Page Object Model (POM)",
-        "TestNG, Maven & Data-Driven Testing",
-        "Allure & Extent Reporting"
+        "Selenium WebDriver (Java) & TestNG",
+        "POM, Data-Driven & Allure / Extent Reports"
       ]
     },
     {
       "category": "GenAI & Agentic QA (MCP)",
       "items": [
         "Playwright MCP & Appium MCP",
-        "Autonomous App/Web Exploration",
-        "Jira Connector Auto-Bug Filing",
-        "Human-Reviewed Script Generation",
-        "Self-Healing XML/DOM Locators",
+        "Autonomous Exploration & Jira Auto-Filing",
+        "Human-Reviewed Script Gen & Self-Healing",
         "GenAI BRD-to-TestCase Automation"
       ]
     },
     {
       "category": "API, Performance & Database",
       "items": [
-        "Postman & Newman CLI",
-        "REST API Contract & Chaining Tests",
-        "Apache JMeter (Load, Stress, Spike)",
-        "Groovy Correlation & Assertions",
-        "SQL (MySQL / PostgreSQL) Validation",
+        "REST API Testing (Postman & Newman CLI)",
+        "Apache JMeter (Load, Stress, Spike & Groovy)",
+        "SQL Validation (MySQL / PostgreSQL)",
         "Webhook & Idempotency Testing"
       ]
     },
     {
       "category": "Quality Engineering & CI/CD",
       "items": [
-        "Test Strategy & Planning (Web/Mobile/API/DB)",
-        "Functional, System, Integration & Exploratory",
-        "Root Cause Analysis (RCA)",
-        "Jenkins & GitHub Actions Pipelines",
-        "Jira, TestRail & Agile Delivery",
-        "Playwright Trace & HAR Debugging"
+        "Test Strategy (Web / Mobile / API / DB)",
+        "Functional, Integration, Exploratory & RCA",
+        "Jenkins & GitHub Actions CI/CD",
+        "Jira, TestRail & Trace / HAR Debugging"
       ]
     }
   ],

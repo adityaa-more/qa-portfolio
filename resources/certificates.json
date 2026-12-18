@@ -4,7 +4,7 @@
       "name": "Mobile Automation with Appium in JavaScript/TypeScript",
       "institute": "TestAutomationU",
       "year": "2026",
-      "logo": "https://testautomationu.applitools.com/tau-logo.png",
+      "logo": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b4f6c'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Arial,sans-serif' font-size='11' font-weight='bold' fill='%23ffffff'%3ETAU%3C/text%3E%3C/svg%3E",
       "link": "https://testautomationu.applitools.com/certificate/?id=cb85582e"
     },
     {
@@ -25,21 +25,21 @@
       "name": "API Testing Learning Path & Postman Student Expert",
       "institute": "Postman",
       "year": "2025",
-      "logo": "https://w7.pngwing.com/pngs/688/162/png-transparent-postman-logo-landscape-tech-companies.png",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg",
       "link": "./resources/certificates/Postman API Fundamentals Student Expert.pdf"
     },
     {
       "name": "Test Automation with Selenium WebDriver for Java",
       "institute": "LinkedIn Learning",
       "year": "2025",
-      "logo": "https://sm.pcmag.com/pcmag_me/review/l/linkedin-l/linkedin-learning_rruk.png",
+      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg",
       "link": "./resources/certificates/Test Automation with Selenium WebDriver for Java.pdf"
     },
     {
       "name": "Software Testing (Manual + Automation)",
       "institute": "QSpiders",
       "year": "2025",
-      "logo": "https://cdn.octopix.in/uploads/company-logo/2021/09/01/qspiders-cgZdv8veEluE4VYLfKEbSb31KuhiSXuQGVAb9XEQ7ToNNJde6NOuQtsw3cJHqAX7rUmqKWIFSsmd4qcf-350x350.jpg",
+      "logo": "https://www.qspiders.com/favicon.ico",
       "link": ""
     }
   ]
